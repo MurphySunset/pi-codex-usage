@@ -10,10 +10,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/calesennett/pi-codex-usage.git"
+    "url": "git+https://github.com/MurphySunset/pi-codex-usage.git"
   },
-  "homepage": "https://github.com/calesennett/pi-codex-usage#readme",
+  "homepage": "https://github.com/MurphySunset/pi-codex-usage#readme",
   "bugs": {
-    "url": "https://github.com/calesennett/pi-codex-usage/issues"
+    "url": "https://github.com/MurphySunset/pi-codex-usage/issues"
   }
 }

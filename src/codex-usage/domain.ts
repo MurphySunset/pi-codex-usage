@@ -1,14 +1,9 @@
 import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
 
 export type JsonObject = Record<string, unknown>;
-export type PercentMode = "left" | "used";
 export type WindowName = "5h" | "7d";
 export type Theme = ExtensionContext["ui"]["theme"];
 
-export type Preferences = {
-	usageMode: PercentMode;
-	refreshWindow: WindowName;
-};
 
 export type UsageWindow = {
 	used_percent?: number | null;
@@ -29,7 +24,6 @@ export type UsageSnapshot = {
 	isLimited: boolean;
 };
 
-export const DEFAULT_PREFERENCES = { usageMode: "left", refreshWindow: "7d" } satisfies Preferences;
 export const SPARK_MODEL_ID = "gpt-5.3-codex-spark";
 
 export const windows = {
