@@ -1,5 +1,5 @@
 import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
-import { SPARK_MODEL_ID, windowNames, windows, type Theme, type UsageSnapshot } from "./domain";
+import { SPARK_MODEL_ID, type Theme, type UsageSnapshot } from "./domain";
 
 function modelLabel(modelId: string | undefined): string {
 	return modelId === SPARK_MODEL_ID ? "Cx Spark" : "Cx";
@@ -33,9 +33,7 @@ function formatCountdown(seconds: number | null): string | null {
 export function formatStatus(ctx: ExtensionContext, usage: UsageSnapshot, modelId: string | undefined): string {
 	const theme = ctx.ui.theme;
 	const title = theme.fg(usage.isLimited ? "error" : "dim", modelLabel(modelId));
-	const usageText = windowNames
-		.map(name => `${theme.fg("dim", `${windows[name].label} `)}${formatWindowValue(theme, usage.leftPercent[name], usage.resetInSeconds[name])}`)
-		.join(" ");
+	const usageText = `${theme.fg("dim", "7d: ")}${formatWindowValue(theme, usage.leftPercent, usage.resetInSeconds)}`;
 	return `${title} ${usageText}`;
 }
 

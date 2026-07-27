@@ -1,7 +1,6 @@
 import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
 
 export type JsonObject = Record<string, unknown>;
-export type WindowName = "5h" | "7d";
 export type Theme = ExtensionContext["ui"]["theme"];
 
 
@@ -15,23 +14,15 @@ export type RateLimitBucket = {
 	allowed?: boolean;
 	limit_reached?: boolean;
 	primary_window?: UsageWindow | null;
-	secondary_window?: UsageWindow | null;
 };
 
 export type UsageSnapshot = {
-	leftPercent: Record<WindowName, number | null>;
-	resetInSeconds: Record<WindowName, number | null>;
+	leftPercent: number | null;
+	resetInSeconds: number | null;
 	isLimited: boolean;
 };
 
 export const SPARK_MODEL_ID = "gpt-5.3-codex-spark";
-
-export const windows = {
-	"5h": { label: "5h:", field: "primary_window" },
-	"7d": { label: "7d:", field: "secondary_window" },
-} as const;
-
-export const windowNames = Object.keys(windows) as WindowName[];
 
 export function asObject(value: unknown): JsonObject | undefined {
 	return value && typeof value === "object" && !Array.isArray(value) ? value as JsonObject : undefined;
