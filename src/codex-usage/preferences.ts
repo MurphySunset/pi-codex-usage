@@ -5,6 +5,7 @@ import { asObject, type JsonObject } from "./domain";
 
 const agentDir = process.env.PI_CODING_AGENT_DIR?.trim() || path.join(os.homedir(), ".pi", "agent");
 export const AUTH_FILE = path.join(agentDir, "auth.json");
+export const USAGE_HISTORY_FILE = path.join(agentDir, "codex-usage-history.json");
 
 export async function readJsonObject(file: string): Promise<JsonObject> {
 	try {

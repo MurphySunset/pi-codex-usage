@@ -19,3 +19,11 @@ Cx 7d: 100% (7d) 5h: 100% (5h0m)
 ```
 
 The percentage and countdown for each window share the same status color.
+
+After a short calibration period, the extension also displays the recent account-wide consumption rate:
+
+```text
+Cx 7d: 58% (1d3h5m) 5h: 73% (3h5m) / Rate/6h 7d: ~3%/h 5h: ~10%/h
+```
+
+The rates are percentage points consumed per hour, calculated from the last six hours of observations. A rate that would exhaust a window before its reset is shown with the `error` theme color. Rates are not shown until enough observations are available; history is stored locally.

@@ -1,6 +1,8 @@
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
+import { calculateForecasts } from "../src/codex-usage/forecast";
+import { UsageHistoryStore } from "../src/codex-usage/history";
 import { formatStatus, unavailableStatus } from "../src/codex-usage/format";
-import { errorMessage } from "../src/codex-usage/domain";
+import { SPARK_MODEL_ID, errorMessage } from "../src/codex-usage/domain";
 import { getUsage, MISSING_AUTH_ERROR } from "../src/codex-usage/usage";
 
 const EXTENSION_ID = "codex-usage";
@@ -12,6 +14,7 @@ class CodexUsageStatus {
 	private timer?: ReturnType<typeof setInterval>;
 	private inFlight = false;
 	private queued?: { ctx: ExtensionContext; generation: number; modelId?: string };
+	private readonly history = new UsageHistoryStore();
 
 	public constructor(pi: ExtensionAPI) {
 		pi.on("session_start", (_event, ctx) => this.start(ctx));
@@ -43,6 +46,11 @@ class CodexUsageStatus {
 		if (ctx.hasUI) ctx.ui.setStatus(EXTENSION_ID, undefined);
 	}
 
+	private usageScope(accountId: string | undefined, modelId: string | undefined): string | undefined {
+		if (!accountId) return undefined;
+		return `${accountId}:${modelId === SPARK_MODEL_ID ? "spark" : "codex"}`;
+	}
+
 	private async refresh(ctx = this.ctx, modelId = ctx?.model?.id, generation = this.generation): Promise<void> {
 		if (!ctx?.hasUI || !this.isCurrent(generation)) return;
 
@@ -55,7 +63,10 @@ class CodexUsageStatus {
 		try {
 			const usage = await getUsage(modelId);
 			if (!this.isCurrent(generation)) return;
-			ctx.ui.setStatus(EXTENSION_ID, formatStatus(ctx, usage, modelId));
+			const scope = this.usageScope(usage.accountId, modelId);
+			const samples = scope ? await this.history.record(scope, usage) : [];
+			if (!this.isCurrent(generation)) return;
+			ctx.ui.setStatus(EXTENSION_ID, formatStatus(ctx, usage, modelId, calculateForecasts(samples, usage)));
 		} catch (error) {
 			if (!this.isCurrent(generation)) return;
 			if (errorMessage(error).includes(MISSING_AUTH_ERROR)) {
