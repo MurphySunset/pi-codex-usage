@@ -9,7 +9,7 @@ function formatWindowValue(theme: Theme, leftPercent: number | null, resetInSeco
 	const reset = formatCountdown(resetInSeconds);
 	if (leftPercent === null) return theme.fg("muted", reset ? `-- (${reset})` : "--");
 
-	const color = leftPercent <= 10 ? "error" : leftPercent <= 25 ? "warning" : "success";
+	const color = leftPercent <= 25 ? "error" : leftPercent <= 50 ? "warning" : "success";
 	const value = `${Math.round(leftPercent)}%${reset ? ` (${reset})` : ""}`;
 	return theme.fg(color, value);
 }
