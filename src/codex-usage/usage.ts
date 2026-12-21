@@ -30,6 +30,7 @@ async function loadAuthCredentials(): Promise<{ accessToken: string; accountId: 
 async function requestUsage(): Promise<UsageRequest> {
 	const { accessToken, accountId } = await loadAuthCredentials();
 	const response = await fetch(USAGE_URL, {
+		signal: AbortSignal.timeout(15000),
 		headers: {
 			accept: "*/*",
 			authorization: `Bearer ${accessToken}`,
