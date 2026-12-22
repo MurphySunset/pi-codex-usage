@@ -1,0 +1,45 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, writeFile, rm, readFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const json = async file => JSON.parse(await readFile(file, 'utf8'));
+test('Git install points to the versioned Roam plugin', async () => {
+  const root = await json('../package.json');
+  assert.deepEqual(root.chord.plugins, ['./roam']);
+  const manifest = await json('../roam/plugin.json');
+  assert.equal(manifest.name, 'mourey.codex-usage');
+  assert.equal(manifest.version, root.version);
+  assert.equal(manifest.version, (await json('package.json')).version);
+  assert.ok((await readFile('CHANGELOG.md', 'utf8')).includes(`## [${manifest.version}]`));
+});
+
+test('quota bundle handles missing login, both windows and expired login', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'codex-test-'));
+  const prev = process.env.PI_CODING_AGENT_DIR;
+  process.env.PI_CODING_AGENT_DIR = dir;
+  t.after(async () => {
+    if (prev === undefined) delete process.env.PI_CODING_AGENT_DIR;
+    else process.env.PI_CODING_AGENT_DIR = prev;
+    await rm(dir, { recursive: true, force: true });
+  });
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({rate_limit: {
+    primary_window: {used_percent: 28, reset_at: 2000000000000},
+    secondary_window: {used_percent: 81, reset_after_seconds: 900}
+  }}));
+  const { readUsage } = await import('../quota.js');
+  assert.match(JSON.parse(await readUsage()).error, /Reconnecte/);
+  assert.equal(fetch.mock.callCount(), 0);
+  await writeFile(join(dir, 'auth.json'), JSON.stringify({'openai-codex': {
+    type: 'oauth', access: 'fake-token', accountId: 'fake-account'
+  }}));
+  const result = await readUsage();
+  assert.doesNotMatch(result, /fake-token|fake-account/);
+  const usage = JSON.parse(result);
+  assert.deepEqual(usage.leftPercent, {'5h': 72, '7d': 19});
+  assert.equal(usage.resetAt['5h'], 2000000000);
+  assert.equal(usage.resetAt['7d'], usage.observedAt / 1000 + 900);
+  fetch.mock.mockImplementation(async () => new Response(null, {status: 401}));
+  assert.match(JSON.parse(await readUsage()).error, /Reconnecte/);
+});

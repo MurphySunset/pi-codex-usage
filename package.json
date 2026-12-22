@@ -1,6 +1,6 @@
 {
   "name": "@calesennett/pi-codex-usage",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Codex usage footer extension for pi",
   "keywords": [
     "pi-package",
@@ -15,5 +15,10 @@
   "homepage": "https://github.com/MurphySunset/pi-codex-usage#readme",
   "bugs": {
     "url": "https://github.com/MurphySunset/pi-codex-usage/issues"
+  },
+  "chord": {
+    "plugins": [
+      "./roam"
+    ]
   }
 }

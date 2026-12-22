@@ -1,4 +1,4 @@
-// src/codex-usage/domain.ts
+// ../src/codex-usage/domain.ts
 var SPARK_MODEL_ID = "gpt-5.3-codex-spark";
 var windows = {
   "7d": { label: "7d:", field: "secondary_window" },
@@ -9,7 +9,7 @@ function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : void 0;
 }
 
-// src/codex-usage/preferences.ts
+// ../src/codex-usage/preferences.ts
 import { promises as fs } from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -25,7 +25,7 @@ async function readJsonObject(file) {
   }
 }
 
-// src/codex-usage/usage.ts
+// ../src/codex-usage/usage.ts
 var USAGE_URL = "https://chatgpt.com/backend-api/wham/usage";
 var SPARK_LIMIT_NAME = "GPT-5.3-Codex-Spark";
 var MISSING_AUTH_ERROR = "Missing openai-codex OAuth access/accountId";
@@ -101,7 +101,7 @@ async function getUsage(modelId) {
   return snapshot;
 }
 
-// src/codex-usage/forecast.ts
+// ../src/codex-usage/forecast.ts
 var FORECAST_LOOKBACK_MS = 6 * 60 * 60 * 1e3;
 var MIN_SAMPLE_COUNT = 3;
 var MIN_SAMPLE_SPAN_MS = 10 * 60 * 1e3;
@@ -185,7 +185,7 @@ function calculateForecasts(samples2, usage, now = Date.now()) {
   return forecasts;
 }
 
-// src/roam-quota.ts
+// ../src/roam-quota.ts
 var account;
 var samples = [];
 async function readUsage() {
