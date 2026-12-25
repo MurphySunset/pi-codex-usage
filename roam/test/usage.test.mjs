@@ -9,7 +9,7 @@ test('Git install points to the versioned Roam plugin', async () => {
   const root = await json('../package.json');
   assert.deepEqual(root.chord.plugins, ['./roam']);
   const manifest = await json('../roam/plugin.json');
-  assert.equal(manifest.name, 'mourey.codex-usage');
+  assert.equal(manifest.name, 'mourey.subscriptions-quota');
   assert.equal(manifest.version, root.version);
   assert.equal(manifest.version, (await json('package.json')).version);
   assert.ok((await readFile('CHANGELOG.md', 'utf8')).includes(`## [${manifest.version}]`));
@@ -42,4 +42,24 @@ test('quota bundle handles missing login, both windows and expired login', async
   assert.equal(usage.resetAt['7d'], usage.observedAt / 1000 + 900);
   fetch.mock.mockImplementation(async () => new Response(null, {status: 401}));
   assert.match(JSON.parse(await readUsage()).error, /Reconnecte/);
+});
+
+test('OpenCode Go usage response maps all three meters', async () => {
+  const { parseOpenCodeUsage } = await import('../opencode-quota.js');
+  const observedAt = 1797000000000;
+  const usage = parseOpenCodeUsage({ usage: {
+    rolling: { status: 'ok', percent: 30, resetsAt: '2026-11-21T15:00:00.000Z' },
+    weekly: { status: 'rate-limited', percent: 100, resetsAt: '2026-11-23T00:00:00.000Z' },
+    monthly: { status: 'ok', percent: 50, resetsAt: '2026-12-01T00:00:00.000Z' },
+  } }, observedAt);
+  assert.equal(usage.observedAt, observedAt);
+  assert.equal(usage.windows.rolling.leftPercent, 70);
+  assert.equal(usage.windows.rolling.resetAt, Date.parse('2026-11-21T15:00:00.000Z') / 1000);
+  assert.equal(usage.windows.rolling.limited, false);
+  assert.equal(usage.windows.weekly.leftPercent, 0);
+  assert.equal(usage.windows.weekly.limited, true);
+  assert.equal(usage.windows.monthly.leftPercent, 50);
+  assert.equal(usage.windows.monthly.resetAt, Date.parse('2026-12-01T00:00:00.000Z') / 1000);
+  assert.throws(() => parseOpenCodeUsage({}));
+  assert.throws(() => parseOpenCodeUsage({ usage: null }));
 });

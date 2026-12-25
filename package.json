@@ -1,20 +1,22 @@
 {
-  "name": "@calesennett/pi-codex-usage",
-  "version": "0.2.1",
-  "description": "Codex usage footer extension for pi",
+  "name": "pi-subscriptions-quota",
+  "version": "0.3.0",
+  "description": "Codex and OpenCode Go usage quota displays for Pi and Pi Roam",
   "keywords": [
     "pi-package",
     "pi-extension",
-    "codex"
+    "codex",
+    "opencode-go",
+    "quota"
   ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MurphySunset/pi-codex-usage.git"
+    "url": "git+https://github.com/MurphySunset/pi-subscriptions-quota.git"
   },
-  "homepage": "https://github.com/MurphySunset/pi-codex-usage#readme",
+  "homepage": "https://github.com/MurphySunset/pi-subscriptions-quota#readme",
   "bugs": {
-    "url": "https://github.com/MurphySunset/pi-codex-usage/issues"
+    "url": "https://github.com/MurphySunset/pi-subscriptions-quota/issues"
   },
   "chord": {
     "plugins": [

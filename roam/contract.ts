@@ -6,3 +6,9 @@ export const Usage = usagePlugin.remote("usage", {
   admission: obj({}), state: {},
   methods: { refresh: method(obj({}), str()) }
 });
+
+export const OpencodeGoUsage = usagePlugin.remote("opencode-go-usage", {
+  version: 1, params: {}, hostAddress: () => Server(),
+  admission: obj({}), state: {},
+  methods: { refresh: method(obj({}), str()) }
+});

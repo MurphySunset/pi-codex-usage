@@ -1,6 +1,6 @@
 {
-  "name": "mourey-codex-usage",
-  "version": "0.2.1",
+  "name": "mourey-subscriptions-quota",
+  "version": "0.3.0",
   "type": "module",
   "peerDependencies": {
     "@earendil-works/pi-roam": "^1.10.0"
@@ -10,7 +10,7 @@
     "esbuild": "0.25.12"
   },
   "scripts": {
-    "build": "esbuild ../src/roam-quota.ts --bundle --platform=node --format=esm --outfile=quota.js",
+    "build": "esbuild ../src/roam-quota.ts --bundle --platform=node --format=esm --outfile=quota.js && esbuild ../src/roam-opencode-quota.ts --bundle --platform=node --format=esm --outfile=opencode-quota.js",
     "pretest": "npm run build",
     "test": "node --test test/*.test.mjs",
     "check": "pi-roam plugin check .."

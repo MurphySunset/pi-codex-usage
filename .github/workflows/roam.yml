@@ -15,5 +15,5 @@ jobs:
           node-version: '26.15.1'
       - run: npm ci
       - run: npm test
-      - run: git diff --exit-code -- quota.js
+      - run: git diff --exit-code -- quota.js opencode-quota.js
       - run: npm run check

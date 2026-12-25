@@ -1,2 +1,2 @@
 import { plugin } from "@earendil-works/pi-roam/v1";
-export const usagePlugin = plugin("mourey.codex-usage");
+export const usagePlugin = plugin("mourey.subscriptions-quota");

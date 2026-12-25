@@ -1,6 +1,6 @@
 {
-  "name": "mourey.codex-usage",
-  "version": "0.2.1",
-  "title": "Codex Usage",
-  "description": "Quotas Codex de Pi CLI dans la barre latérale."
+  "name": "mourey.subscriptions-quota",
+  "version": "0.3.0",
+  "title": "Subscriptions Quota",
+  "description": "Quotas Codex et OpenCode Go dans la barre latérale."
 }
