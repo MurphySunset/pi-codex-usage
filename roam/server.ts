@@ -23,7 +23,7 @@ export default defineFacet(host => {
     }
   }), { admit: admitOwner });
 
-  host.serve(OpencodeGoUsage, (_params, self) => {
+  host.serve(OpencodeGoUsage, (_params, _principal, _admitted, self) => {
     const runtime = self.registry(ServerRuntime);
     const asProvider = thingAs(self, ModelProvider);
     let cached: Promise<string> | undefined;
